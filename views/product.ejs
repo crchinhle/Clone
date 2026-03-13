@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= product.name %></title>
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body>
+  <main>
+    <div class="product-detail">
+      <h2><%= product.name %></h2>
+
+      <% if (ordered) { %>
+        <div class="notice success">Order created successfully. The admin can now manage it from the dashboard.</div>
+      <% } %>
+      
+      <% if(product.image){ %>
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+      <% } else { %>
+        <div class="product-image" style="font-size: 5em; margin: 30px 0;">📦</div>
+      <% } %>
+      
+      <p class="product-description"><%= product.description %></p>
+      <p class="product-price">$<%= product.price %></p>
+
+      <section class="order-panel">
+        <h3>Place Order</h3>
+        <form action="/orders" method="POST">
+          <input type="hidden" name="productId" value="<%= product.id %>">
+          <input name="customer" placeholder="Customer name" required>
+          <textarea name="address" placeholder="Delivery address" required></textarea>
+          <input name="quantity" type="number" min="1" value="1" required>
+          <textarea name="notes" placeholder="Order notes (optional)"></textarea>
+          <button type="submit">Submit Order</button>
+        </form>
+      </section>
+      
+      <div class="nav-links" style="margin-top: 30px; border-top: 1px solid #ecf0f1;">
+        <a href="/">← Back to Products</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body>
+  <main>
+    <h1>🔐 Admin Login</h1>
+
+    <section class="login-card">
+      <% if (error) { %>
+        <div class="notice error"><%= error %></div>
+      <% } %>
+
+      <form action="/admin/login" method="POST">
+        <input name="username" placeholder="Username" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+
+      <div class="hint-box">
+        <p>Demo credentials</p>
+        <p>Username: <strong><%= demoUsername %></strong></p>
+        <p>Password: <strong><%= demoPassword %></strong></p>
+      </div>
+    </section>
+
+    <div class="nav-links">
+      <a href="/">← Back to Store</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product List</title>
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body>
+  <main>
+    <h1>🛍️ Product List</h1>
+
+    <section class="toolbar-card">
+      <form action="/" method="GET" class="search-form inline-form">
+        <input name="search" value="<%= search %>" placeholder="Search products by name or description">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <div class="product-grid">
+      <% if (products.length > 0) { %>
+        <% products.forEach(p => { %>
+          <div class="product-card">
+            <div class="product-image">
+              <% if(p.image){ %>
+                <img src="<%= p.image %>" alt="<%= p.name %>" style="width: 100%; height: 100%; object-fit: cover;">
+              <% } else { %>
+                📦
+              <% } %>
+            </div>
+            <div class="product-content">
+              <h3><%= p.name %></h3>
+              <p class="product-description"><%= (p.description || '').substring(0, 80) %><%= (p.description || '').length > 80 ? '...' : '' %></p>
+              <p class="product-price">$<%= p.price %></p>
+              <a href="/product/<%= p.id %>" class="btn-link">View Details →</a>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="empty-state">
+          <h3>No products matched your search</h3>
+          <p>Try another keyword or clear the filter.</p>
+        </div>
+      <% } %>
+    </div>
+
+    <% if (pagination.totalPages > 1) { %>
+      <div class="pagination">
+        <% if (pagination.hasPrevious) { %>
+          <a href="/?search=<%= encodeURIComponent(search) %>&page=<%= pagination.page - 1 %>">← Previous</a>
+        <% } %>
+        <span>Page <%= pagination.page %> / <%= pagination.totalPages %></span>
+        <% if (pagination.hasNext) { %>
+          <a href="/?search=<%= encodeURIComponent(search) %>&page=<%= pagination.page + 1 %>">Next →</a>
+        <% } %>
+      </div>
+    <% } %>
+
+    <div class="nav-links">
+      <a href="/admin"><%= isAdmin ? '📋 Open Admin CMS' : '🔐 Admin Login' %></a>
+    </div>
+  </main>
+</body>
+</html>
